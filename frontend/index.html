@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume IQ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo">Resume<span>IQ</span></div>
+    </header>
+
+    <div class="page">
+
+        <!-- PAGE 1: Upload -->
+        <div id="step-upload" class="split-container" style="display:grid;">
+
+    <div class="upload-side">
+        <div class="hero">
+            <p class="eyebrow">RESUME CHECKER</p>
+            <h1>Is your resume good enough?</h1>
+            <p class="subtitle">Upload your resume to get started.</p>
+        </div>
+
+        <div class="upload-card">
+            <input type="file" id="resume-file" accept=".pdf,.docx" class="file-hidden" required>
+            <label for="resume-file" id="file-label">
+                <span class="upload-title">Drop your resume here or choose a file</span>
+                <span class="upload-subtext">PDF and DOCX only</span>
+            </label>
+        </div>
+
+        <button type="button" id="continue-btn">Continue</button>
+    </div>
+
+    <div class="resume-panel">
+        <div class="panel-header">
+            <span id="preview-filename-1" class="preview-filename">No file selected</span>
+        </div>
+        <iframe id="pdf-preview-1" style="display:none;"></iframe>
+        <pre id="text-preview-1" style="display:none;"></pre>
+        <div id="preview-placeholder-1" class="preview-placeholder">
+            <p>Select a resume to see a preview here.</p>
+        </div>
+    </div>
+
+</div>
+
+        <!-- PAGE 2: Resume preview (left) + options (right) -->
+        <div id="split-view" class="split-container" style="display:none;">
+
+            <div class="resume-panel">
+                <div class="panel-header">
+                    <span id="preview-filename" class="preview-filename"></span>
+                </div>
+                <iframe id="pdf-preview" style="display:none;"></iframe>
+                <pre id="text-preview" style="display:none;"></pre>
+                <div id="preview-placeholder" class="preview-placeholder">
+                    <p>DOCX preview will appear here after analysis.</p>
+                </div>
+            </div>
+
+            <div class="tools-panel">
+                <div id="step-options">
+                    <div class="hero-small">
+                        <h1>What do you want to check?</h1>
+                        <p class="subtitle">Select one or more.</p>
+                    </div>
+
+                    <div class="options-list">
+                        <label class="option-item">
+                            <span class="option-icon icon-ats">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <input type="checkbox" name="check-option" value="ats" checked>
+                            <span class="option-text">
+                                <span class="option-title">ATS friendliness</span>
+                                <span class="option-desc">Score and tips to pass applicant tracking systems</span>
+                            </span>
+                        </label>
+
+                        <label class="option-item">
+                            <span class="option-icon icon-match">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <input type="checkbox" name="check-option" value="match" class="needs-jd">
+                            <span class="option-text">
+                                <span class="option-title">Job description match</span>
+                                <span class="option-desc">How well your resume fits a specific role</span>
+                            </span>
+                        </label>
+
+                        <label class="option-item">
+                            <span class="option-icon icon-skills">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                            </span>
+                            <input type="checkbox" name="check-option" value="skills" class="needs-jd">
+                            <span class="option-text">
+                                <span class="option-title">Missing skills and courses</span>
+                                <span class="option-desc">Gaps versus a job description, with places to learn them</span>
+                            </span>
+                        </label>
+
+                        <label class="option-item">
+                            <span class="option-icon icon-questions">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.9 9.9 0 01-4-.8L3 20l1.3-3.9A7.9 7.9 0 013 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </span>
+                            <input type="checkbox" name="check-option" value="questions" class="needs-jd">
+                            <span class="option-text">
+                                <span class="option-title">Interview questions</span>
+                                <span class="option-desc">Likely technical questions for a specific role</span>
+                            </span>
+                        </label>
+                        <label class="option-item">
+    <span class="option-icon icon-coverage">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+    <input type="checkbox" name="check-option" value="coverage" class="needs-jd">
+    <span class="option-text">
+        <span class="option-title">Keyword coverage</span>
+        <span class="option-desc">Every JD skill checked off against your resume</span>
+    </span>
+</label>
+                        
+                    </div>
+
+                    <div id="jd-section" class="form-group" style="display:none;">
+                        <label for="job-description">Paste job description</label>
+                        <textarea id="job-description" rows="6" placeholder="Paste the job description here..."></textarea>
+                    </div>
+
+                    <button type="button" id="analyze-btn">Analyze resume</button>
+                </div>
+
+                <div id="loading" style="display:none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing your resume...</p>
+                </div>
+
+                <div id="error-message" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- PAGE 3: Results (full width, no resume panel) -->
+        <div id="results-wrapper" class="container" style="display:none;">
+            <div id="results"></div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
