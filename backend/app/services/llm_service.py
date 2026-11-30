@@ -8,8 +8,6 @@ load_dotenv()
 
 api_key = os.getenv("GROQ_API_KEY")
 client = Groq(api_key=api_key)
-
-
 def analyze_resume_with_llm(resume_text: str, jd_text: str) -> dict:
     """
     Sends resume + JD to Groq (Llama model) and asks for:
